@@ -1,0 +1,21 @@
+{
+  "name": "api-cafeteria",
+  "version": "1.0.0",
+  "description": "API REST en Node.js y SQLite para los pedidos de una cafetería",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tania11dali/api-cafeteria.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/tania11dali/api-cafeteria/issues"
+  },
+  "homepage": "https://github.com/tania11dali/api-cafeteria#readme"
+}
