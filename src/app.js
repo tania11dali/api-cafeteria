@@ -3,6 +3,16 @@ function manejarPeticion(req, res) {
         res.writeHead(200, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify({ "ok": true }));
     }
+    else if (req.url === '/salud') {
+        res.writeHead(405, { 'Content-Type': 'application/json', 'Allow': 'GET' });
+        res.end(JSON.stringify({
+            "error":
+            {
+                "codigo": "metodo_no_permitido",
+                "mensaje": "Esa ruta solo acepta GET."
+            }
+        }));
+    }
     else {
         res.writeHead(404, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify({
