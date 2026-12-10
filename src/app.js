@@ -1,9 +1,11 @@
+
 function manejarPeticion(req, res) {
-    if (req.method === 'GET' && req.url === '/salud') {
+    const { pathname } = new URL(req.url, 'http://localhost');
+    if (req.method === 'GET' && pathname === '/salud') {
         res.writeHead(200, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify({ "ok": true }));
     }
-    else if (req.url === '/salud') {
+    else if (pathname === '/salud') {
         res.writeHead(405, { 'Content-Type': 'application/json', 'Allow': 'GET' });
         res.end(JSON.stringify({
             "error":
