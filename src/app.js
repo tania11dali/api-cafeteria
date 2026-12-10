@@ -1,0 +1,19 @@
+function manejarPeticion(req, res) {
+    if (req.method === 'GET' && req.url === '/salud') {
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ "ok": true }));
+    }
+    else {
+        res.writeHead(404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({
+            "error":
+            {
+                "codigo": "no_existe",
+                "mensaje": "Esa ruta no existe."
+            }
+        })
+        );
+    }
+}
+
+module.exports = { manejarPeticion };
