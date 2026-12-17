@@ -22,3 +22,14 @@ probar('pedido no existe', 'INSERT INTO items_pedido (pedido_id, producto_id, ca
 probar('item con cantidad 0', 'INSERT INTO items_pedido (pedido_id, producto_id, cantidad, precio_unitario) VALUES (?, ?, ?, ?)', 1, 1, 0, 350000);
 probar('item con cantidad 51', 'INSERT INTO items_pedido (pedido_id, producto_id, cantidad, precio_unitario) VALUES (?, ?, ?, ?)', 1, 1, 51, 350000);
 probar('pedido con estado inventado', 'INSERT INTO pedidos (cliente, total, estado) VALUES (?, ?, ?)', 'Ana', 350000, 'robado');
+
+db.prepare('INSERT INTO items_pedido (pedido_id, producto_id, cantidad, precio_unitario) VALUES (?, ?, ?, ?)').run(1, 1, 2, 350000);
+
+db.prepare('INSERT INTO items_pedido (pedido_id, producto_id, cantidad, precio_unitario) VALUES (?, ?, ?, ?)').run(1, 4, 1, 90000);
+
+const filas = db.prepare(`SELECT productos.nombre, items_pedido.cantidad, items_pedido.precio_unitario
+FROM items_pedido
+JOIN productos
+    ON items_pedido.producto_id = productos.id
+WHERE items_pedido.pedido_id = ?`).all(1);
+console.table(filas);
