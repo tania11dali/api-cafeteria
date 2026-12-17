@@ -8,7 +8,7 @@ function probar(descripcion, sql, ...valores) {
         db.prepare(sql).run(...valores);
         console.log('MAL, la base lo dejo pasar:', descripcion);
     } catch (error) {
-        console.log('BIEN, la base lo frenó', descripcion, '->',error.message);
+        console.log('BIEN, la base lo frenó', descripcion, '->', error.message);
     }
 }
 probar('producto con precio negativo', 'INSERT INTO productos (nombre, precio, categoria) VALUES (?, ?, ?)', 'Prueba', -5, 'bebidas');
