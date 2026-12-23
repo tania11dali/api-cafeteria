@@ -16,4 +16,12 @@ function listarProductos(db, categoria) {
     }
 }
 
-module.exports = { listarProductos };
+function obtenerProducto(db, id) {
+    const producto = db.prepare(
+        `SELECT id, nombre, precio, categoria, activo
+        FROM productos
+        WHERE id = ?`).get(id);
+    return producto;
+}
+
+module.exports = { listarProductos, obtenerProducto };
