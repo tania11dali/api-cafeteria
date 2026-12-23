@@ -1,7 +1,9 @@
 const http = require('node:http');
-const { manejarPeticion } = require('./app');
+const { abrirBase } = require('./db')
+const { crearApp } = require('./app');
 const puerto = process.env.PORT || 3000;
-const servidor = http.createServer(manejarPeticion);
+const db = abrirBase();
+const servidor = http.createServer(crearApp(db));
 servidor.listen(puerto, function () {
     console.log(`Escuchando en el puerto ${puerto}`);
 });
