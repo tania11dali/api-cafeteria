@@ -1,7 +1,4 @@
-function responderJson(res, estado, datos, cabeceraExtra = {}) {
-    res.writeHead(estado, { 'Content-Type': 'application/json', ...cabeceraExtra });
-    res.end(JSON.stringify(datos));
-}
+const { responderJson } = require('./http')
 
 function crearApp(db) {
     return function manejarPeticion(req, res) {
