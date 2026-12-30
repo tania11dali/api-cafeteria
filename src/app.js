@@ -1,8 +1,9 @@
-const { responderJson } = require('./http')
+const { responderJson } = require('./http');
+const productos = require('./rutas/productos');
 
 function crearApp(db) {
     return function manejarPeticion(req, res) {
-        const { pathname } = new URL(req.url, 'http://localhost');
+        const { pathname, searchParams } = new URL(req.url, 'http://localhost');
         if (req.method === 'GET' && pathname === '/salud') {
             responderJson(res, 200, { ok: true });
         }
@@ -15,6 +16,9 @@ function crearApp(db) {
                 }
             }, { 'Allow': 'GET' }
             );
+        }
+        else if (req.method === 'GET' && pathname === '/productos') {
+            productos.listar(db, searchParams, res);
         }
         else {
             responderJson(res, 404, {
