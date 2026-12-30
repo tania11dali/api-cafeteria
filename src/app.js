@@ -21,8 +21,28 @@ function crearApp(db) {
         else if (req.method === 'GET' && pathname === '/productos') {
             productos.listar(db, searchParams, res);
         }
+        else if (pathname === '/productos') {
+            responderJson(res, 405, {
+                error:
+                {
+                    codigo: "metodo_no_permitido",
+                    mensaje: "Esa ruta solo acepta GET."
+                }
+            }, { 'Allow': 'GET' }
+            );
+        }
         else if (req.method === 'GET' && partes[1] === 'productos' && partes.length === 3) {
             productos.obtener(db, partes[2], res);
+        }
+        else if (partes[1] === 'productos' && partes.length === 3) {
+            responderJson(res, 405, {
+                error:
+                {
+                    codigo: "metodo_no_permitido",
+                    mensaje: "Esa ruta solo acepta GET."
+                }
+            }, { 'Allow': 'GET' }
+            );
         }
         else {
             responderJson(res, 404, {
