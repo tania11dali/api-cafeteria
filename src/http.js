@@ -3,4 +3,15 @@ function responderJson(res, estado, datos, cabeceraExtra = {}) {
     res.end(JSON.stringify(datos));
 }
 
-module.exports = { responderJson };
+function metodoNoPermitido(res, permitidos) {
+    responderJson(res, 405, {
+        error:
+        {
+            codigo: "metodo_no_permitido",
+            mensaje: "Esa ruta solo acepta ${permitidos}."
+        }
+    }, { 'Allow': permitidos }
+    );
+}
+
+module.exports = { responderJson, metodoNoPermitido };
