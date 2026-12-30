@@ -4,6 +4,7 @@ const productos = require('./rutas/productos');
 function crearApp(db) {
     return function manejarPeticion(req, res) {
         const { pathname, searchParams } = new URL(req.url, 'http://localhost');
+        const partes = pathname.split('/');
         if (req.method === 'GET' && pathname === '/salud') {
             responderJson(res, 200, { ok: true });
         }
@@ -19,6 +20,9 @@ function crearApp(db) {
         }
         else if (req.method === 'GET' && pathname === '/productos') {
             productos.listar(db, searchParams, res);
+        }
+        else if (req.method === 'GET' && partes[1] === 'productos' && partes.length === 3) {
+            productos.obtener(db, partes[2], res);
         }
         else {
             responderJson(res, 404, {
